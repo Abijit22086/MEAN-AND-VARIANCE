@@ -31,65 +31,79 @@ PROCEDURE:
 
 PROGRAM
 ```
-clear;
 clc;
 clear;
-z=3*(1-x)^2
-endfunction a=0;
-b=1;
-EX=intg(a,b,f);
-z=3*(1-y)^2
-endfunction
-EY=intg(a,b,c);
-disp(EX,"i)Mean of X =")
-disp(EY," Mean of Y =")
-Variance
-function X=g(x),
-z=3*(1-x)^2,
-endfunction a=0;
-b=1;
-EX2=intg(a,b,g)
-z=3*(1-y)^2
-endfunction
- EY2=intg(a,b,h);
-vX2=EX2-(EX)^2;
- vY2=EY2-(EY)^2;
-disp(vX2,"ii)Variance of X");
-disp(vY2," Variance of Y");
 
-Cross Correlation
+function fx = pdfx(x)
+    z = 4*(1-x)^2;
+    fx = x*z;
+endfunction
+
+a = 0;
+b = 1;
+EX = intg(a, b, pdfx);
+
+function fy = pdfy(x)
+    z = 8*x*(1-x);
+    fy = x*z;
+endfunction
+
+EY = intg(a, b, pdfy);
+
+disp("1)Mean of X =",EX);
+disp("2)Mean of Y =",EY);
+
+function p = f1(u)
+    q = 4*(1-u)^2;
+    p = u^2 * q;
+endfunction
+
+a = 0;
+b = 1;
+
+EX2 = intg(a, b, f1);
+
+function r = f2(v)
+    s = 8*v*(1-v);
+    r = v^2 * s;
+endfunction
+
+EY2 = intg(a, b, f2);
+
+vX2 = EX2 - (EX)^2;
+vY2 = EY2 - (EY)^2;
+
+disp("3) Variance of X =",vX2);
+disp("4)Variance of Y =",vY2);
 
 x= input("type in the reference sequence=");
 y= input("type in the second sequence=");
-n1=max(size(y))-1;
-n2=max(size(x))-1;
-r=corr(x,y,n1);
+S1=max(size(y))-1;
+S2=max(size(x))-1;
+r=corr(x,y,S1);
 plot2d3('gnn',r);
+
 ```
 OUTPUT GRAPH:
 
 
-<img width="758" height="604" alt="image" src="https://github.com/user-attachments/assets/888644ed-91af-4322-a337-82027a6c3305" />
+<img width="1001" height="788" alt="Screenshot 2025-11-27 020325" src="https://github.com/user-attachments/assets/2e1d6f54-b5b0-4406-b4f8-e232877238f8" />
+
 
 
 OUTPUT:
 
-
-<img width="526" height="483" alt="image" src="https://github.com/user-attachments/assets/c1359235-3989-48eb-a3c8-c666c9d429a4" />
+<img width="610" height="566" alt="Screenshot 2025-11-27 020350" src="https://github.com/user-attachments/assets/a6f9010f-6b2b-45eb-9925-91f9f3c2205d" />
 
 
 TABULATION:
 
 
-![WhatsApp Image 2025-10-21 at 18 46 43_109303b8](https://github.com/user-attachments/assets/05237150-50fe-41e9-b8ff-1a4127b3a461)
+
 
 
 CALCULATION:
-![WhatsApp Image 2025-10-21 at 18 49 14_a52329f5](https://github.com/user-attachments/assets/0de8d07b-d3ab-4b95-b737-c5ea7d57c8fa)
 
-![WhatsApp Image 2025-10-21 at 18 49 16_fcd20fb0](https://github.com/user-attachments/assets/de48b56c-a125-4bdf-b8c8-b77018f78afa)
-
-![WhatsApp Image 2025-10-21 at 18 49 18_4824acaa](https://github.com/user-attachments/assets/836471fe-2278-4504-9998-c810a05da7c8)
 
 
 
