@@ -98,15 +98,12 @@ OUTPUT:
 
 TABULATION:
 
-
-
-
+<img width="996" height="1280" alt="image" src="https://github.com/user-attachments/assets/0efb0198-51e6-4b0a-9450-b4d8d84f8ded" />
 
 CALCULATION:
 
-
-
-
+<img width="824" height="1280" alt="image" src="https://github.com/user-attachments/assets/98bfb2d4-0a78-4331-a141-45f4471e9c42" />
+<img width="748" height="1280" alt="image" src="https://github.com/user-attachments/assets/1446b1ce-28e3-4020-9ed9-ecbc007fc0ab" />
 
 RESULT:
 Thus the mean , variance and cross correlation are executed in Scilab and output is verified.
